@@ -1,0 +1,125 @@
+{
+  "front": 86,
+  "generated_utc": "2026-12-25T05:40:00Z",
+  "missing_value_encoding": {
+    "wise_gaia_epoch_aggregates_csv": {
+      "taxonomic_class": "integer -1 encodes Gaia DR4 null taxonomy (2,315 epoch rows); S/C/X groupings in reproduce_all.py are empirical albedo-calibrated integer code sets",
+      "w1_mean_w2_mean_amag_mean_ecc_mean_pole_long2_pole_lat2": "empty CSV string parsed to IEEE NaN in memory (never written as non-RFC8259 NaN to JSON)"
+    }
+  },
+  "offline_bundle_architecture_note": "reproduce_all.py reads pre-aggregated frozen CSV/JSON tables directly from bundle_p2_v5/data/ without accessing network resources or raw single-exposure dumps. The upstream extraction queries, coordinate/ephemeris vector recipes, filtering thresholds, and comparator selection procedures used to build those frozen tables are summarized below.",
+  "upstream_sources": [
+    {
+      "access_method": "Live HTTP 200 read of all 20 Parquet partitions (55,539 non-null spin_period rows, 55,510 with positive asteroid number)",
+      "citation": "Gaia Collaboration / Cellino et al. (2026), arXiv:2612.05482v2 (2026-12-04; v1 2026-12-03)",
+      "id": "esa_gaia_dr4_ssosource",
+      "local_cache_sha256_src_parquet": "7839930ab9cefdd631571d0d2eb26253f06f7cc1bbd330b90ce6a0bf70342048",
+      "name": "ESA Gaia DR4 Solar System Object Source Catalog (SsoSource)",
+      "parity_check": "0 ID or parameter mismatches across all 33,228 frozen epochs (29,893 unique numbers & unique signed 64-bit source_id strings) and 11,620 comparison rows",
+      "spin_pole_convention": "Cellino et al. (2026) encode retrograde sense via negative spin_period with the pole represented in the northern ecliptic hemisphere (pole_lat >= 0). True physical spin axis is sgn(spin_period) * p_hat(pole_long, pole_lat). A second longitude reversal is NOT applied.",
+      "status": "VERIFIED_LIVE",
+      "url": "https://cdn.gea.esac.esa.int/Gaia/gdr4/Solar_system/SsoSource/data/bin=00..19/SsoSource_XX_001.parquet"
+    },
+    {
+      "citation": "Wright et al. (2010), AJ 140, 1868; Cutri et al. (2012)",
+      "extraction_and_aggregation_recipe": {
+        "archive_pair_matching_window": "nearest-JD window +/- 15 days around each NEOWISE V2.0 Mean_JD (36,250 quality / 34,929 clean frames across 1,443 audit rows; invariant to 20 or 30 day windows)",
+        "clean_cut": "quality_cut AND n == 1 AND w3 > 4 AND w4 > 0 (yields 729,554 clean A-type cryogenic frames)",
+        "color_temperature_and_E_normalization": "invert W3-W4 minus empirical offset 0.20237638 mag (calibrated on 7,149 clean A,N,U frames with H < 11 and 2.1 < r < 3.4 AU from median S = 345.481 K to 376.000 K) on 4,000-point 90-800 K Wright+2010 blackbody grid; S = T_col * sqrt(r_helio); E = S / median(S in bin) - 1 across 133 bins keyed by 1000 * round(ln(r)/0.03) + round(phase/2)",
+        "frame_query_and_time_range": "109 two-day IRSA TAP slices across MJD [55203, 55421) via heat/get3.py: select objid,t,ra,dec,rhelio,rtopo,phase,amag,ecc,perdist,mjd,source_id,mconf,n,dra,ddec,w1mpro,w1sgmp,w2mpro,w2sgmp,w3mpro,w3sgmp,w4mpro,w4sgmp from allsky_4band_p1ba_mch where mjd>=x and mjd<x+2 and w3sgmp>0 and w3sgmp<0.15 and w4sgmp>0 and w4sgmp<0.2 and mconf>=0 and mconf<5",
+        "gaia_matched_frozen_table": "data/wise_gaia_epoch_aggregates.csv (33,228 pre-aggregated (number_mp, side) rows across 29,893 unique asteroids; read directly by reproduce_all.py)",
+        "orbital_class_composition_primary_1613": "1,613 numbered asteroids (JPL SBDB query: 1,477 MBA, 120 OMB, 7 IMB = 1,604 belt asteroids + 9 other classes: 7 Mars-crossers [1310, 2204, 6042, 6261, 30856, 41223, 176871], Apollo 1685, Amor 1980). Restricting strictly to the 1,604 MBA/IMB/OMB asteroids yields W3 = -0.0969 mag (z = -26.98), W4 = -0.0737 mag (z = -23.18), 100 dln S = +0.954% (z = +10.08).",
+        "quality_cut": "0 < e3 < 0.15, 0 < e4 < 0.20, 0 <= mconf < 5 (used for quality counts as_nqual / as_nraw)",
+        "raw_prefiltered_rows": 841961,
+        "scan_side_definition": "equatorial RA/Dec rotated to ecliptic using J2000.0 mean obliquity eps = 23.4392911 deg (exploratory heat/noon.py used rounded 23.4393 deg; zero side-assignment changes across all 33,228 epochs); scan side = sgn(angle(exp(i*(to_obs - to_sun)))) where side = +1 corresponds to observer east of noon (early cryogenic visit for all 1,613 primary pairs)",
+        "type_A_rows": 753589,
+        "unit_vectors_and_averaging_recipe": "Time convention: n = mjd - 51544.5 (days since J2000.0 = MJD 51544.5, using IRSA WISE frame UTC mjd directly without a TT-UTC offset). Ecliptic rotation: J2000.0 mean obliquity eps = 23.4392911 deg. Analytic Earth heliocentric position in the ecliptic plane: solar mean anomaly g = 357.528 + 0.98560028 * n deg, apparent ecliptic solar longitude lambda_sun = 280.460 + 0.98564736 * n + 1.9146 * sin(g) + 0.020 * sin(2*g) deg, Earth heliocentric distance R_earth = 1.00014 - 0.01671 * cos(g) AU, r_earth_ecl(mjd) = (-R_earth * cos(lambda_sun), -R_earth * sin(lambda_sun), 0). Per-frame ecliptic body-to-observer unit vector o_hat = -r_hat_ecl(ra, dec; eps=23.4392911 deg) and body-to-Sun unit vector s_hat = -(r_earth_ecl(mjd) + rtopo * r_hat_ecl) / ||r_earth_ecl(mjd) + rtopo * r_hat_ecl|| are averaged across clean frames within each (number_mp, side) epoch and re-normalized to unit length (stored to 6 decimals; max norm error 7.67e-7; exact formula reproduces all 33,228 stored sx, sy, sz, ox, oy, oz components to <= 5.000e-7, exact 6-decimal rounding precision). Substituting ERFA epv00 daily heliocentric Earth positions shifts W3 by -0.0000056 mag, W4 by -0.0000033 mag, and 100 dln S by +0.00010 pp while preserving all 1,613 sign checks. Angle between stored mean s_hat and o_hat agrees with phase_mean within 0.054 deg across all 1,613 primary pairs; 13 long-span non-primary epochs exceed 0.055 deg (worst 7.162 deg for (1864,+1) spanning 100.78 d) because the angle of mean unit vectors differs from the mean phase angle over long orbital arcs.",
+        "w1_w2_frame_and_pair_cuts": "epoch W1/W2 means average frames with e1 < 0.20 or e2 < 0.20; paired W1 analysis requires n_w1 >= 3 on both sides and mean w1 > 8.0 mag (N=224 primary); paired W2 requires n_w2 >= 3 on both sides and mean w2 > 7.0 mag (N=249 primary); common 4-band subset requires both (N=154; 44 intersect the 814 swap-audit-excluded pairs)"
+      },
+      "id": "nasa_irsa_wise_allsky_mch",
+      "live_spotcheck": "Verified against live IRSA TAP cones on (183) Istria (23/23 and 15/15 frames, |dW3|=0.000000) and all 8 witness cones for (4599, 4848, 7342, 8016): 137/137 quality source_ids matched with 0.000000 mag discrepancy.",
+      "name": "NASA/IPAC IRSA WISE All-Sky Known Solar System Object Possible Association List (allsky_4band_p1ba_mch)",
+      "status": "VERIFIED_LOCAL_CACHE_PLUS_LIVE_CONES",
+      "tab_npz_bytes": 316583090,
+      "tab_npz_sha256": "690bb0d73ea9bac45d78f95466f3d10944ccc93ab79659af82d743210ec95813",
+      "upstream_local_cache": "results/wave8_moonshots_superlatives/solar_system_biosignatures_goal/run_01/heat/tab.npz",
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync"
+    },
+    {
+      "citation": "Mainzer et al. (2019), NASA PDS4 NEOWISE Diameters and Albedos V2.0; Masiero et al. (2011, 2014)",
+      "distribution_note": "Live NASA/IPAC IRSA TAP distribution (neowisesbpropv2) is the independently tested distribution; native PDS4 Small Bodies Node ZIP (sbnarchive.psi.edu, neowise_mainbelt.csv) returned HTTP 403 challenge and was not bypassed.",
+      "eligible_mainbelt_rows": 68250,
+      "eligible_unique_asteroid_numbers": 62837,
+      "frozen_derived_tables": [
+        "data/neowise_v2_irsa_strict_1435.csv (all 1,435 strict Vaatainen opposite-side pairs with actual V2 D, pV, eta, ref, counts, JDs)",
+        "data/neowise_v2_irsa_oos_pairs.csv (all 3,641 out-of-sample non-Vaatainen V2 main-belt pairs with 140-210 d separation)",
+        "data/neowise_v2_irsa_query_and_ledger.json"
+      ],
+      "id": "nasa_irsa_neowisesbpropv2",
+      "mainbelt_rows": 68520,
+      "name": "NASA/IPAC IRSA NEOWISE Small Body Properties V2.0 (neowisesbpropv2)",
+      "response_bytes": 11573662,
+      "response_sha256_v2_pull": "93944c536e2e31dbfbf67962584df1cc25f0e4b012c4da7d2b552e74611e0fd4",
+      "sql_query": "select * from neowisesbpropv2 where mean_jd < 2455415 and n_w3 >= 3 and n_w4 >= 3 and asteroid_number > 0",
+      "status": "VERIFIED_LIVE",
+      "total_rows_all_types": 71138,
+      "url": "https://irsa.ipac.caltech.edu/TAP/sync"
+    },
+    {
+      "concept_doi": "10.5281/zenodo.23656991",
+      "doi": "10.5281/zenodo.24495908",
+      "geometry_b1_py_sha256": "78433cf6a73afa3c8b68ec8dcc10ca9a5287f8efd3af2a6476b0cbdb4aa74395",
+      "id": "zenodo_vaatainen_2026_v3",
+      "manuscript_status": "ICARUS-D-26-00687 is in revision (author retained the preregistered statistic, qualified its interpretation after systematics checks, and withdrew the earlier thermal-inertia inference; neither the manuscript nor the exploratory paired test is withdrawn).",
+      "name": "Ilpo Vaatainen (2026) eta-spinsense-audit v3 (ICARUS-D-26-00687, in revision)",
+      "pds_native_csv_lock_sha256_cited": "490b90209589212bc285e4dbd49354b77e9b59419c1f3c6224d93c797c9d0214",
+      "status": "VERIFIED_LIVE",
+      "url": "https://zenodo.org/records/24495908",
+      "zip_bytes": 337544,
+      "zip_sha256": "8184f106d2095d6fa64a4a8bcccac71bfebb9cdcedbc4ed947a90422639669cf"
+    },
+    {
+      "citation": "Durech & Hanus (2026), arXiv:2610.06082, 10.5281/zenodo.22812438",
+      "comparison_sample_selection": {
+        "frozen_table": "data/gaia_dh_spin_agreement.csv (11,620 rows)",
+        "reproducible_selection_procedure": "Intersect Vaatainen v3 first-epoch records satisfying agree == 1 and w >= 0.30 with numbered Gaia DR4 SsoSource spins (11,980 objects); retain objects having a frozen clean WISE All-Sky epoch within +/- 15 days of the first-epoch JD (11,598 objects), plus the 22 additional members of the 1,443 swap-audit table present in those 11,980 (total 11,620 keys; invariant across 5, 8, 10, 15, 20, and 30 day windows; keys and weights dh_w reproduce exactly). Direct full-catalog join of numbered Gaia DR4 spins to all 29,856 robust D&H signs yields 22,156 objects (1,255/1,430 agreements in the >300 h, |lat|>30 deg slow group).",
+        "subcounts": "5,587 flags==0 primary-like (5,484 agreements = 98.16%); 8,434 primary-like (7,925 agreements = 93.96%); 719 slow |P|>300 h, |lat|>30 deg comparator objects (636 agreements = 88.46%, of which 76 overlap the 181 WISE slow pairs). data/dh_direct_slow_pair_check.csv records the wider direct optical match covering 84/181 WISE slow pairs (75 sign agreements, 67 period agreements within 1%)."
+      },
+      "extraction_rule": "Full solutions in spin_results (21,758 parsed distinct numbered primary 27-field records + 13,583 continuation records; Zenodo deposit description text states 21,763 full solutions) take precedence over spin_results_partial (9,436 partial solutions); retain objects whose solutions all satisfy beta >= +12 deg (prograde) or all satisfy beta <= -12 deg (retrograde), inclusive of boundaries (29,856 robust signs). Note: D&H uses Gaia DR3 photometry alongside ground surveys, so optical spin errors are not completely independent of Gaia DR4.",
+      "id": "zenodo_durech_hanus_2026",
+      "name": "Durech & Hanus (2026) Optical Asteroid Spins and Shapes",
+      "spin_results_partial_sha256": "8239fe3fd241bb8d9747224784926f0892e4806f14852ec013192f14f73db465",
+      "spin_results_sha256": "160c1f8c69d54e94255ac4439634294f9f8d0421c0a34413f1a9827b4254ba02",
+      "status": "VERIFIED_LIVE",
+      "url": "https://zenodo.org/records/22812438"
+    },
+    {
+      "citation": "Chawla (2026), arXiv:2612.40184, 10.5281/zenodo.25573171",
+      "frozen_derived_table": "data/chawla26_period_reliability.csv (29,884 Gaia-matched asteroids with p_correct scores)",
+      "id": "zenodo_chawla_2026",
+      "name": "Chawla (2026) Reliability Score for Gaia DR4 Asteroid Rotation Periods",
+      "status": "VERIFIED_LIVE",
+      "url": "https://zenodo.org/records/25573171",
+      "zip_bytes": 24134431,
+      "zip_sha256": "2326699f59dcd72e77b902b47ee832d683d729fca2fa0d6c5af4dd0a70de36c7"
+    },
+    {
+      "id": "vizier_masiero_2011",
+      "name": "Masiero et al. (2011) Main Belt Asteroids with WISE/NEOWISE Preliminary Albedos and Diameters (J/ApJ/741/68/table1)",
+      "records_extracted": "First 15,000 rows used in frozen Masiero+2011 reconstruction (580 clean opposite-side pair matches, 447 model-separated); full 139,480-row Table 1 also verified independently (Astra R1 SHA-256 3728c6cf...) showing the same bimodal reversal extends above record 15,000.",
+      "status": "VERIFIED_LIVE",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJ/741/68/table1&-out.max=15000",
+      "version_substitution_note": "164 of the 580 matched pairs contain at least one Mas14 row in V2.0 (299/1,160 epoch eta values differ from Masiero+2011); both the Masiero+2011 reconstruction and actual live IRSA V2.0 parameters are evaluated separately in reproduce_all.py."
+    },
+    {
+      "archive_zip": "https://sbnarchive.psi.edu/pds4/non_mission/neowise_diameters_albedos_V2_0.zip",
+      "id": "psi_pds4_neowise_v2_direct",
+      "name": "NASA PDS4 Small Bodies Node NEOWISE Diameters and Albedos V2.0 (sbnarchive.psi.edu)",
+      "note": "Direct download from sbnarchive.psi.edu returned HTTP 403 Cf-Mitigated: challenge; per strict non-bypass policy no bypass was attempted. Actual V2.0 parameters were instead retrieved live from official NASA/IPAC IRSA TAP (neowisesbpropv2, HTTP 200) and corroborated against Vaatainen v3 (0 count mismatches, max JD diff 0.000005 d).",
+      "pds_registry_metadata": "178,883 records, 27,020,306 bytes, MD5 216a0f62e6aafdde1d8114d41a6b2261",
+      "pds_registry_product_url": "https://pds.nasa.gov/api/search/1/products/urn:nasa:pds:neowise_diameters_albedos:data:neowise_mainbelt_csv::2.0",
+      "resource_page": "https://sbn.psi.edu/pds/resource/neowisediam.html",
+      "status": "BLOCKED_BY_CLOUDFLARE_403_NOT_BYPASSED_USE_IRSA_V2"
+    }
+  ]
+}

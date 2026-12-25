@@ -1,0 +1,206 @@
+{
+  "dated_witness_verification": [
+    {
+      "allsky_available_w3_E_L": [
+        7,
+        21
+      ],
+      "allsky_clean_E_L": [
+        7,
+        21
+      ],
+      "allsky_quality_E_L": [
+        7,
+        21
+      ],
+      "mpc_c51_2010_early_count": 7,
+      "mpc_c51_2010_late_count": 22,
+      "mpc_c51_dates_utc": "Early: 2010-01-08 (7); Late: 2010-06-17 (12), 18 (2), 20 (8)",
+      "name": "Rowan",
+      "number_mp": 4599,
+      "v2_eta_E": 0.811,
+      "v2_eta_L": 0.995,
+      "v2_mean_jd_E": 2455204.778438,
+      "v2_mean_jd_L": 2455366.4728905,
+      "v2_n3_n4_E": [
+        19,
+        20
+      ],
+      "v2_n3_n4_L": [
+        5,
+        5
+      ],
+      "v2_ref": "Mas11",
+      "vizier_masiero2011_recnos": "3684 (5,5), 3685 (19,20)"
+    },
+    {
+      "allsky_available_w3_E_L": [
+        25,
+        12
+      ],
+      "allsky_clean_E_L": [
+        24,
+        12
+      ],
+      "allsky_quality_E_L": [
+        24,
+        12
+      ],
+      "mpc_c51_2010_early_count": 22,
+      "mpc_c51_2010_late_count": 11,
+      "mpc_c51_dates_utc": "Early: 2010-02-03 (1), 04 (9), 06 (4), 07 (8); Late: 2010-07-26 (8), 27 (3)",
+      "name": "Tutenchamun",
+      "number_mp": 4848,
+      "v2_eta_E": 0.884,
+      "v2_eta_L": 0.846,
+      "v2_mean_jd_E": 2455233.3296415,
+      "v2_mean_jd_L": 2455404.3097875,
+      "v2_n3_n4_E": [
+        10,
+        10
+      ],
+      "v2_n3_n4_L": [
+        22,
+        22
+      ],
+      "v2_ref": "Mas11",
+      "vizier_masiero2011_recnos": "3884 (22,22), 3885 (10,10)"
+    },
+    {
+      "allsky_available_w3_E_L": [
+        14,
+        27
+      ],
+      "allsky_clean_E_L": [
+        14,
+        25
+      ],
+      "allsky_quality_E_L": [
+        14,
+        27
+      ],
+      "mpc_c51_2010_early_count": 14,
+      "mpc_c51_2010_late_count": 26,
+      "mpc_c51_dates_utc": "Early: 2010-01-25 (9), 26 (5); Late: 2010-07-17 (2), 18 (9), 20 (3), 21 (10), 22 (2)",
+      "name": "Uchinoura",
+      "number_mp": 7342,
+      "v2_eta_E": 0.963,
+      "v2_eta_L": 1.008,
+      "v2_mean_jd_E": 2455222.345525,
+      "v2_mean_jd_L": 2455397.432027,
+      "v2_n3_n4_E": [
+        25,
+        25
+      ],
+      "v2_n3_n4_L": [
+        14,
+        14
+      ],
+      "v2_ref": "Mas11",
+      "vizier_masiero2011_recnos": "5773 (14,14), 5774 (25,25)"
+    },
+    {
+      "allsky_available_w3_E_L": [
+        11,
+        26
+      ],
+      "allsky_clean_E_L": [
+        7,
+        25
+      ],
+      "allsky_quality_E_L": [
+        7,
+        25
+      ],
+      "mpc_c51_2010_early_count": 10,
+      "mpc_c51_2010_late_count": 20,
+      "mpc_c51_dates_utc": "Early: 2010-01-19 (3), 20 (7); Late: 2010-07-16 (2), 17 (4), 20 (7), 21 (7)",
+      "name": "1990 QW10",
+      "number_mp": 8016,
+      "v2_eta_E": 1.366,
+      "v2_eta_L": 0.859,
+      "v2_mean_jd_E": 2455216.788816,
+      "v2_mean_jd_L": 2455396.700663,
+      "v2_n3_n4_E": [
+        20,
+        19
+      ],
+      "v2_n3_n4_L": [
+        10,
+        9
+      ],
+      "v2_ref": "Mas11",
+      "vizier_masiero2011_recnos": "6293 (10,9), 6294 (20,19)"
+    }
+  ],
+  "front": 86,
+  "irsa_tap_query": {
+    "col_descriptions_url": "https://irsa.ipac.caltech.edu/data/WISE/NEOWISE_SB/gator_docs/neowisesbprop_colDescriptions.html",
+    "distribution_note": "Live NASA/IPAC IRSA TAP (neowisesbpropv2) is the independently tested distribution; native NASA PDS4 SBN neowise_mainbelt.csv (178,883 records, 27,020,306 bytes, MD5 216a0f62e6aafdde1d8114d41a6b2261, Vaatainen deposit lock SHA-256 490b9020...) returned HTTP 403 challenge on direct download and was not bypassed.",
+    "eligible_mainbelt_rows": 68250,
+    "eligible_unique_asteroid_numbers": 62837,
+    "endpoint": "https://irsa.ipac.caltech.edu/TAP/sync",
+    "format": "csv",
+    "http_status": 200,
+    "mainbelt_rows_total": 68520,
+    "maxrec": 250000,
+    "response_bytes": 11573662,
+    "response_sha256_astra_r1_and_r2_independent_pull": "b8d2c65af6699883149dcbc37a18afdb6dc93d8e713cf999f9279b873b45b38a",
+    "response_sha256_v2_pull": "93944c536e2e31dbfbf67962584df1cc25f0e4b012c4da7d2b552e74611e0fd4",
+    "retrieved_utc": "2026-12-25T03:11:00Z",
+    "row_order_note": "IRSA TAP returns 71,138 total rows across all orbital types (68,520 main-belt rows; 68,250 eligible main-belt rows representing 62,837 unique asteroid numbers; 11,573,662 bytes). Live TAP pulls can differ in byte hash without complete stream comparison; selected fields match by key, and all derived frozen CSVs are canonically sorted by number_mp.",
+    "selection_rules": "type == 'mainbelt', 'B' in fit_code, notes == '', stacked_flag != 'S'",
+    "sql": "select * from neowisesbpropv2 where mean_jd < 2455415 and n_w3 >= 3 and n_w4 >= 3 and asteroid_number > 0",
+    "table": "neowisesbpropv2",
+    "total_rows_all_types": 71138
+  },
+  "operational_recommendation": {
+    "bulk_automated_swapping_recommended": false,
+    "guidance": "Quarantine ambiguous multi-epoch NEOWISE V2.0 paired dates or verify each fit directly against dated WISE All-Sky single exposures (allsky_4band_p1ba_mch). Preserve per-object ambiguity where count and model margins are weak; no catalog-wide automated corrective map is validated."
+  },
+  "out_of_sample_non_vaatainen_irsa_v2_ledger": {
+    "excluded_vaatainen_first_epoch_numbers": 14833,
+    "passing_both_w3_count_ge4_and_v2_model_sep_gt_0p15": 486,
+    "selection_rules": "exact 2 eligible mainbelt rows in neowisesbpropv2 with 140 <= dJD <= 210 days",
+    "total_oos_pairs_frozen": 3641,
+    "with_ge3_clean_frames_and_phase_12_to_34_deg": 2831,
+    "with_ge3_quality_allsky_frames_both_visits_15d_window": 2873
+  },
+  "vaatainen_strict_pair_exclusion_ledger": {
+    "deposited_first_epochs_geometry_csv": 14833,
+    "deposited_second_epochs_geometry_epoch2_csv": 1495,
+    "dropped_phase_outside_10_40_deg": 11,
+    "dropped_pole_disagreement_S2_eq_0": 1,
+    "dropped_same_scan_side": 40,
+    "dropped_weight_lt_0p3": 8,
+    "frozen_audit_csv_relationship": {
+      "absent_from_allsky_A_type_cache": [
+        283886,
+        299252
+      ],
+      "clean_opposite_side_raw_wise_pairs_all_inside_strict_1435": 1328,
+      "extra_10_phase_cut_objects_relative_to_strict_1435": [
+        988,
+        1768,
+        4049,
+        5060,
+        6064,
+        7771,
+        25969,
+        26507,
+        52544,
+        240151
+      ],
+      "frozen_neowise_v2_swap_audit_csv_rows": 1443,
+      "opposite_sign_before_phase_cuts": 1445,
+      "quality_count_pairs_ge3_per_visit_all_inside_strict_1435": 1350
+    },
+    "irsa_v2_match_max_jd_diff_days": 5e-06,
+    "irsa_v2_w3_w4_count_mismatches": 0,
+    "remaining_after_phase_cuts": 1475,
+    "remaining_after_weight_and_sign": 1486,
+    "strict_opposite_side_pairs": 1435,
+    "strict_prograde_pairs": 731,
+    "strict_retrograde_pairs": 704
+  }
+}

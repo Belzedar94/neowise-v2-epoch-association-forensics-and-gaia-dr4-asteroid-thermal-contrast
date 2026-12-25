@@ -1,0 +1,157 @@
+{
+  "front": 86,
+  "release_version": "bundle_p2_v5",
+  "title": "Forensic Audit of Epoch-Association Inconsistencies in NASA/IPAC NEOWISE V2.0 and Within-Object Multi-Band Asteroid Diurnal Thermal Contrast (WISE All-Sky x Gaia DR4)",
+  "date_utc": "2026-12-25",
+  "verdict": "CONFIRMED_NARROWER_DUAL_E2_INFRA_AND_PHYS",
+  "branch": 2,
+  "classification_scale_v1_0": {
+    "primary_portfolio_grade": "S \u00b7 E2 \u00b7 [INFRA]",
+    "primary_anchor_comparison": "Calibrated to anchor #1450 (Stripe 82) under Scale v1.0 tie-breaking order NULL -> INFRA -> POP -> OBJ -> PHYS and the S \u00b7 E3 \u00b7 [INFRA] ceiling. Endorses an operational warning and per-object verification test; rejects bulk automated epoch swapping.",
+    "primary_falsifiable_statement": "A substantial subset of paired cryogenic main-belt thermal fits distributed in NASA/IPAC IRSA NEOWISE V2.0 (neowisesbpropv2; independently tested distribution corresponding to PDS4 neowise_mainbelt.csv, whose direct SBN download returned HTTP 403 challenge and was not bypassed) exhibits an epoch-to-fit association inconsistent with dated WISE All-Sky exposures (allsky_4band_p1ba_mch) and MPC C51 astrometry, verified upstream of the Vaatainen (2026) extraction. Separating the four diagnostics: (a) conditional frame-count discordance in the |dN|>=4 selection is 124/330 = 37.58% (Wilson 95% CI 32.52-42.92%, rising across bins from 1/37 = 2.70% [0.48-13.82%] for num<2,000 to 39/70 = 55.71% [44.08-66.75%] for num>=50,000; not a catalog-wide swap census); (b) forward NEATM diagnostics on actual live IRSA neowisesbpropv2 parameters shift the original 1,435-object Vaatainen eta test from z=-1.432 to z=-7.930 when diagnostically reversing 391 of 980 V2-separated pairs (and -1.523 to -10.190 on those 980), corroborated by the Masiero+2011 VizieR first-15,000-row reconstruction (N=287 bimodal r=+0.9629/-0.9634; N=447 spin-blind assignment -6.706/+7.210) and independent out-of-sample IRSA V2.0 non-Vaatainen pairs (292/652 = 44.79% W3, 303/660 = 45.91% W4, 443/486 = 91.15% count-vs-model agreement with opposite mean residual behavior in count-agreement controls, noting 22 of 261 count-agreement pairs still favor reversal photometrically so neither subset carries a fit-member truth label); (c) direct raw WISE All-Sky W3/W4/S photometry on Vaatainen's N=1,328 D&H subset yields a distinct new observable (W3 -0.1197 mag, z=-25.60; W4 -0.0913 mag, z=-22.11; 100 dln S +1.185%, z=+11.91), never equated to the V2.0 eta test; and (d) users should quarantine ambiguous paired dates or verify against single exposures rather than apply bulk automated swapping.",
+    "primary_explicit_limits": "Individual fit membership, the production pipeline step responsible, and any exact fraction of the original paired collapse causally explained remain unresolved (<= E1). No catalog-wide corrective map is validated.",
+    "primary_e3_upgrade_condition": "NASA PDS4 Small Bodies Node or an independent external team validates the specific epoch-association defect on native PDS4 neowise_mainbelt.csv V2.0 input detection lists and issues an erratum or verified V2.1 mapping.",
+    "secondary_coupled_grade": "A \u00b7 E2 \u00b7 [PHYS]",
+    "secondary_falsifiable_statement": "Opposite-side raw WISE All-Sky photometry (allsky_4band_p1ba_mch) signed by Gaia DR4 SsoSource spin sense (Cellino et al. 2026) yields a brighter and bluer afternoon across N=1,613 numbered asteroids (1,604 JPL MBA/IMB/OMB + 9 other orbital classes: 7 Mars-crossers, Apollo 1685, Amor 1980; |pole_lat|>30 deg, |P|<60 h, >=4 clean frames/side): W3 = -0.0972 +/- 0.0036 mag (z=-27.12), W4 = -0.0741 +/- 0.0032 mag (z=-23.30), W3-W4 = -0.0231 +/- 0.0022 mag (z=-10.68), 100 dln S = +0.950 +/- 0.094% (z=+10.09), and 100 dE = +0.916 +/- 0.090% (z=+10.15). Restricting strictly to the 1,604 JPL MBA/IMB/OMB asteroids yields W3 = -0.0969 mag (z=-26.98), W4 = -0.0737 mag (z=-23.18), 100 dln S = +0.954% (z=+10.08). Both prograde (W3 z=-5.91) and retrograde (W3 z=-12.32) groups have the predicted sign. The contrast survives 0/10,000 global shuffles (p_MC >= 1/10,001), 0/10,000 192-stratum time-stratified shuffles (restricted null means -0.01646 mag W3, -0.01173 mag W4, +0.1829% 100 dln S), alternate-pole substitution (672 objects), disjoint exclusion of all swap-audit asteroids (N=814: W3 z=-13.60, W4 z=-11.96, 100 dln S z=+4.51; 44-object intersection with the common 4-band set), Chawla+26 p_correct >= 0.8 (N=933: W3 z=-35.28), a matched W1 reflected-light control (N=224: z=+0.07; common 4-band N=154: W1 z=-0.36 vs W3 z=-12.08, W4 z=-11.63), a low-projection control (0-20 deg, N=123: W3 z=-0.03; 95 full-geometry-consistent: z=+0.03), a slow-rotator endpoint (>300 h, N=181: W3 z=-1.34, 100 dln S z=+0.55), a contrast that generally strengthens with pole latitude and shorter period (noting W4 softens slightly in the highest latitude bin -0.0932 to -0.0869 mag and in the <4 h period bin), and a disjoint N=14,448 single-side 100 dE scan/spin contrast (2x2 +0.744%, z=+8.02; OLS + lon harmonics +0.892%, z=+3.75).",
+    "secondary_explicit_limits": "Data do not establish 100% thermal purity (W3/W4 are thermal-dominated bands), an exact sin|beta| flux law (formally rejected: W3 chi2=21.15/4, p=2.96e-4; W4 chi2=19.31/4, p=6.84e-4), strict bin-by-bin monotonicity, a unique physical thermal inertia, a quantified surface roughness, or measured orbital drift. Smooth-sphere periodic Fourier TPM fits and direct-Theta_ss maximum absolute diurnal Yarkovsky projections are retained strictly as illustrative diagnostic scales and are withdrawn from the E2 certification target.",
+    "secondary_e3_upgrade_condition": "An independent external team joins raw WISE All-Sky W1-W4 with Gaia DR4 SsoSource and recovers the specified within-object multiband contrast and controls."
+  },
+  "prior_art_credited": {
+    "vaatainen_2026": {
+      "author": "Ilpo Vaatainen",
+      "year": 2026,
+      "concept_doi": "10.5281/zenodo.23656991",
+      "v1_doi": "10.5281/zenodo.23656992",
+      "v3_doi": "10.5281/zenodo.24495908",
+      "manuscript_ref": "ICARUS-D-26-00687 (in revision)",
+      "credit_note": "Vaatainen (2026) holds priority on the population-scale NEOWISE V2.0 morning-vs-afternoon beaming-parameter test using Durech & Hanus (2026) spins (N=14,580 in six phase bins, z=-9.73) and discovered the anomalously weak same-object two-epoch paired result (N=1,435, z=-1.432). In v3, ICARUS-D-26-00687 remains in revision: the author retained the preregistered statistic, qualified its interpretation after systematics checks, and withdrew the earlier thermal-inertia inference (neither the manuscript nor the exploratory paired test is withdrawn)."
+    },
+    "maclennan_emery_2019": {
+      "authors": "E. M. MacLennan & J. P. Emery",
+      "year": 2019,
+      "arxiv": "arXiv:1811.02849",
+      "credit_note": "Prior art establishing the physical principle of pre-/post-opposition thermal asymmetry and the use of WISE thermal observations to probe asteroid diurnal thermal inertia."
+    },
+    "durech_hanus_2026": "10.5281/zenodo.22812438 (arXiv:2610.06082; 21,758 parsed distinct numbered primary records + 13,583 continuations vs 21,763 stated in Zenodo deposit text; 9,436 partial solutions -> 29,856 robust signs)",
+    "cellino_gaia_dr4_2026": "arXiv:2612.05482v2 (Gaia DR4 SsoSource spins and pole-sign convention, v2 dated 2026-12-04; v1 dated 2026-12-03)",
+    "chawla_2026": "10.5281/zenodo.25573171 (arXiv:2612.40184, Gaia DR4 period reliability score p_correct)"
+  },
+  "headline_metrics": {
+    "neowise_v2_archive_forensics": {
+      "conditional_count_discordance_ge4": "124/330 (37.58%, Wilson 95% CI 32.52-42.92%)",
+      "conditional_count_bins_wilson_95": {
+        "lt_2000": "1/37 = 2.70% [0.48-13.82%]",
+        "2000_to_10000": "25/83 = 30.12% [21.31-40.69%]",
+        "10000_to_50000": "59/140 = 42.14% [34.28-50.42%]",
+        "ge_50000": "39/70 = 55.71% [44.08-66.75%]"
+      },
+      "masiero2011_reconstruction_bimodal_r": {"pos_n183": 0.962863, "neg_n97": -0.963448, "intermediate_n": 7},
+      "masiero2011_reconstruction_spin_blind_assign_447": {"as_dist_n294_z": -6.706, "rev_n153_z": 7.21},
+      "irsa_v2_1435_original_z": -1.432,
+      "irsa_v2_1435_reassigned_391_z": -7.93,
+      "irsa_v2_980_separated_original_z": -1.523,
+      "irsa_v2_980_separated_reassigned_391_z": -10.19,
+      "irsa_v2_oos_non_vaatainen": {
+        "n_total": 3641,
+        "w3_count_discordance_ge4": "292/652 (44.79%, Wilson 41.01-48.62%)",
+        "w4_count_discordance_ge4": "303/660 (45.91%, Wilson 42.14-49.72%)",
+        "count_vs_model_agreement": "443/486 (91.15%; 239 retained, 204 reversed)",
+        "count_agreement_controls_n": 261,
+        "count_agreement_controls_model_favors_reversal": 22
+      },
+      "new_raw_wise_observable_vaatainen_1328": {
+        "n_pairs": 1328,
+        "dw3_mag": -0.119653, "dw3_z": -25.599,
+        "dw4_mag": -0.091285, "dw4_z": -22.114,
+        "dlnS_pct": 1.1846, "dlnS_z": 11.905
+      },
+      "bulk_automated_swapping_recommended": false
+    },
+    "within_object_wise_gaia_dr4": {
+      "n_pairs_all_opposite_side": 2445,
+      "n_primary": 1613,
+      "overlap_with_vaatainen_1328": 796,
+      "overlap_with_swap_audit_1443": 799,
+      "disjoint_exclude_swap_audit": {
+        "n": 814,
+        "dw3_mag": -0.074674, "dw3_z": -13.6,
+        "dw4_mag": -0.057933, "dw4_z": -11.957,
+        "dlnS_pct": 0.6745, "dlnS_z": 4.514,
+        "common_4band_intersection_n": 44
+      },
+      "chawla26_p_ge_0p8": {
+        "n": 933,
+        "dw3_mag": -0.129408, "dw3_z": -35.284,
+        "dw4_mag": -0.096395, "dw4_z": -26.598,
+        "dlnS_pct": 1.3611, "dlnS_z": 12.433
+      },
+      "dw3_mag": -0.097192, "dw3_se": 0.003584, "dw3_z": -27.117,
+      "dw3_perm_proj_obs": -0.096814, "dw3_perm_proj_ratio": -22.288, "dw3_perm_partial_ratio": -22.321,
+      "dw3_perm_exceed": 0, "dw3_perm_192strata_exceed": 0,
+      "dw3_perm_192strata_null_mean": -0.016458,
+      "dw4_perm_192strata_null_mean": -0.011728,
+      "dlnS_perm_192strata_null_mean_pct": 0.1829,
+      "p_mc_plus_one_floor": 0.0001,
+      "dw4_mag": -0.074083, "dw4_se": 0.00318, "dw4_z": -23.298,
+      "dw34_mag": -0.023109, "dw34_se": 0.002165, "dw34_z": -10.675,
+      "dlnS_pct": 0.9501, "dlnS_se_pct": 0.0942, "dlnS_z": 10.086,
+      "dlnS_recomp_pct": 0.9891, "dlnS_recomp_z": 10.694,
+      "dE_pct": 0.9161, "dE_se_pct": 0.0903, "dE_z": 10.148,
+      "w1_reflected_control_all": {"n": 224, "est_mag": 0.001792, "se_mag": 0.024764, "z": 0.072},
+      "w2_mixed_all": {"n": 249, "est_mag": -0.082348, "se_mag": 0.021054, "z": -3.911},
+      "common_4band_subset": {"n": 154, "w1_z": -0.359, "w2_z": -3.54, "w3_z": -12.078, "w4_z": -11.625},
+      "prograde_w3_z": -5.909, "retrograde_w3_z": -12.321,
+      "alternate_pole_n672_dw3_mag": -0.097484,
+      "flags_eq_0_comparator_agree": "5484/5587 (98.16%)",
+      "slow_gt_300h_endpoint": {"n": 181, "dw3_z": -1.344, "dlnS_z": 0.55, "ext_comparator": "636/719 (88.46%)", "in_comparator": 76, "direct_dh_match": 84, "direct_dh_period_1pct": 67},
+      "low_projection_control_0_20deg": {"n": 123, "dw3_z": -0.029, "dw4_z": 0.02, "full_geom_consistent_n": 95, "full_geom_consistent_dw3_z": 0.031},
+      "exact_sin_beta_flux_law_rejected": {"W3_chi2_4dof": 21.15, "W3_p": 0.000296, "W4_chi2_4dof": 19.31, "W4_p": 0.000684}
+    },
+    "tpm_and_yarkovsky_illustrative_diagnostic_not_e2": {
+      "certification_scope": "ILLUSTRATIVE_DIAGNOSTIC_ONLY_NOT_E2_TARGET",
+      "solver": "Periodic semi-infinite Fourier Newton solver (exact u=0 on permanently dark rings; global residual < 1e-12 across all rings; 120x24 vs 240x48 stability verified)",
+      "global_max_equation_residual_240x48": 9.798e-13,
+      "global_max_equation_residual_120x24": 8.832e-13,
+      "grid_refinement_max_abs_diff_240x48_vs_120x24": {
+        "dW3_mag": 2.91e-05,
+        "dW4_mag": 2.669e-05,
+        "dlnT": 7.329e-06
+      },
+      "within_bin_w3_w4_hc1_corr_range": [0.769, 0.9501],
+      "exact_phase_20deg_gamma_flux_cov2x2_SI": 36.18,
+      "exact_phase_20deg_chi2_cov2x2_13dof": 43.43,
+      "exact_phase_20deg_gamma_color_SI": 56.37,
+      "exact_phase_20deg_chi2_color_6dof": 1.83,
+      "dlon_20deg_benchmark_gamma_flux_diag_SI": 33.43,
+      "dlon_20deg_benchmark_gamma_color_SI": 57.27,
+      "yarkovsky_direct_theta_ss_10km_max_au_per_myr": [3.3922e-05, 3.7878e-05]
+    },
+    "cross_section_single_side": {
+      "n_primary": 14448,
+      "interaction_2x2_pct": 0.7435, "interaction_2x2_se_pct": 0.0927, "interaction_2x2_z": 8.02,
+      "perm_10000_exceed": 0,
+      "ols_covariates_pct": 0.8739, "ols_covariates_z": 10.183,
+      "ols_lon_harmonics_pct": 0.892, "ols_lon_harmonics_z": 3.754
+    }
+  },
+  "offline_verification": {
+    "bundle_path": "results/wave8_moonshots_superlatives/86_wise_gaia_dr4_asteroid_thermal_lag/bundle_p2_v5",
+    "verify_command_pinned": "python -B -W error::RuntimeWarning verify_offline.py --expected-manifest-sha256 <PIN>",
+    "local_reseal_separated_from_pinned_verify": true,
+    "narratives_bound_in_sha256sums": true,
+    "strict_zero_exemption_manifest": true,
+    "strict_csv_header_uniqueness_and_row_width": true,
+    "canonical_decimal_and_int_source_id_bijection_verifier_and_generator": true,
+    "forbid_empty_or_untrimmed_json_keys": true,
+    "closed_132_of_132_tuple_path_headline_schema_and_strict_json_types": true,
+    "exhaustive_verdict_headline_parity": true,
+    "cli_nonzero_exit_on_gate_failure": true,
+    "cold_replays_byte_identical": true,
+    "tamper_tests_passed": "16/16",
+    "zero_unicode_en_em_dashes": true,
+    "strict_rfc8259_json": true
+  },
+  "box_16_status": "EXTERNAL_PENDING",
+  "signed_or_submitted": false,
+  "published_or_pushed": false
+}

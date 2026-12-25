@@ -1,0 +1,18 @@
+{
+  "calibration_sample_n_frames": 7149,
+  "calibration_selection": "clean A, N, U frames (n == 1, w3 > 4, w4 > 0) with H < 11 and 2.1 < r_helio < 3.4 AU in upstream solar_system_biosignatures_goal/run_01/heat/tab.npz, solved via 40-step bisection in heat/ana.py",
+  "color_temp_inversion": "4,000-point log-spaced 90-800 K blackbody W3-W4 grid with Wright et al. (2010) Table 1 color corrections, wavelengths 11.5608 and 22.0883 um, zero-flux densities 31.674 and 8.363 Jy",
+  "tab_npz_sha256": "690bb0d73ea9bac45d78f95466f3d10944ccc93ab79659af82d743210ec95813",
+  "target_median_S_K": 376.0,
+  "uncalibrated_median_S_K": 345.481,
+  "w3_minus_w4_offset_mag": 0.20237637866921426,
+  "zero_offset_sensitivity": {
+    "frame_level_tab_npz_primary_dlnS_pct": 0.91759,
+    "frame_level_tab_npz_primary_se_pct": 0.08975,
+    "frame_level_tab_npz_primary_z": 10.224,
+    "note": "A band-flux ratio remains sensitive to temperature mixtures and spectral emissivity; the offset is an empirical normalization choice and does not drive the spin-signed contrast.",
+    "offline_epoch_mean_primary_dlnS_pct": 0.9576,
+    "offline_epoch_mean_primary_se_pct": 0.0898,
+    "offline_epoch_mean_primary_z": 10.662
+  }
+}
